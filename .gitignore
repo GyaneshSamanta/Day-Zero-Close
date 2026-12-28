@@ -1,0 +1,87 @@
+# Local reference archive (do not commit)
+Past/
+
+# Raw/cached Lenskart & public datasets (NEVER commit raw company data)
+Invoice-Datasets/*
+!Invoice-Datasets/.gitkeep
+# Copies of the source pack, bank statements, exports and tester uploads
+lenskart-0-day-close-*
+/raw/
+/uploads/
+/backend/data/
+mt940/
+*.swt1
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.parquet
+*.jsonl
+
+# Local env files & databases
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!*.env.example
+.aws/
+credentials
+credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.tfstate*
+*.tfvars
+*.tfvars.json
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Frontend (Next.js)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/public/local-samples/
+*.tsbuildinfo
+
+# Python backend
+backend/.venv/
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local review captures may contain document excerpts
+evals/captured_failures.jsonl
+
+# Browser acceptance runner
+qa/browser/node_modules/
+Plan/aws-cloudshell-core.sh
+Plan/aws-cloudshell-cognito.sh
+Plan/aws-guardrail-create.json
+Plan/aws-provisioning-status.md
+Plan/aws-provisioned.env.example
+Plan/day_zero_close_aws_bedrock_final_plan.md
+Plan/human.md
+Plan/review-handoff.md
+Plan/dummy-demo-handoff.md
+Plan/aws-architecture.svg
+Plan/dataset-manifest.json
+/status.md
+/Plan/document-matching.md
+/backend/app/datasets/demo_support.py
+/qa/prepare_s3_demo.py

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-lk-navy: #000042;
+  --color-lk-navy-dark: #00002e;
+  --color-lk-navy-light: #1a1a66;
+  --color-lk-teal: #00bac6;
+  --color-lk-teal-soft: #72c7c0;
+  --color-lk-teal-bg: #e6f9fa;
+  --color-lk-green: #64af44;
+  --color-lk-blue: #1d4ed8;
+  --color-lk-surface: #f5f7fb;
+  --color-lk-card: #ffffff;
+  --color-lk-border: #e2e8f0;
+  --color-lk-ink: #0f172a;
+  --color-lk-muted: #64748b;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body {
+  background-color: #f5f7fb;
+  color: #0f172a;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth fade-in for panels */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-panel {
+  animation: fadeSlideIn 0.22s ease-out;
+}
+
+/* Print stylesheet for PDF report fallback */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-report {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+/* Consistent keyboard navigation on both the white workspace and navy rail. */
+:is(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid #00737b;
+  outline-offset: 2px;
+}
+:is(aside, #mobile-menu, #tour-guide) :is(a, button):focus-visible {
+  outline-color: #93dbd5;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel, .transition, .transition-all, aside {
+    animation: none;
+    transition: none;
+  }
+}

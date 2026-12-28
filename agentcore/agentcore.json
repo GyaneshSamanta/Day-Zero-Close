@@ -1,0 +1,20 @@
+{
+  "name": "lenskartVision",
+  "version": 2,
+  "managedBy": "CDK",
+  "runtimes": [],
+  "memories": [],
+  "knowledgeBases": [],
+  "credentials": [],
+  "evaluators": [],
+  "onlineEvalConfigs": [],
+  "agentCoreGateways": [],
+  "policyEngines": [],
+  "configBundles": [],
+  "harnesses": [
+    {
+      "name": "lenskartVisionAgent",
+      "path": "app/lenskartVisionAgent"
+    }
+  ]
+}

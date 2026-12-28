@@ -1,0 +1,55 @@
+# Amazon Bedrock AgentCore Harness Configuration
+# Documentation: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html
+
+name: lenskartVisionAgent
+
+# Model Configuration: GPT-6.2 Astra (Bedrock) / Gemini Carbon (Google Frontier)
+# Supports: bedrockModelConfig, geminiModelConfig, openAiModelConfig, liteLlmModelConfig
+model:
+  bedrockModelConfig:
+    modelId: us.openai.gpt-6.2-astra
+    # Optional fallback/alternative:
+    # modelId: gemini-carbon
+
+# Tools available to the agent alongside built-in shell and file operations
+tools:
+  - type: agentcore_code_interpreter
+  - type: agentcore_browser
+
+# Allow all tools
+allowedTools: ["*"]
+
+# Enable AWS Curated Skills & Workspace Skills
+skills:
+  - awsSkills:
+      paths: ["*"]
+
+# Persistent multi-session memory
+memory:
+  managedMemoryConfiguration:
+    strategies:
+      - SEMANTIC
+      - SUMMARIZATION
+    eventExpiryDuration: 30
+
+# Context truncation strategy
+truncation:
+  strategy: sliding_window
+  config:
+    slidingWindow:
+      messagesCount: 40
+
+maxIterations: 25
+maxTokens: 16384
+timeoutSeconds: 600
+
+# Working environment variables
+environmentVariables:
+  PROJECT_ROOT: "/Users/gyanesh/Documents/GitLab/lenskart-vision-hack-xpressions"
+  APP_ENV: "development"
+  BEDROCK_MODEL_ID: "us.openai.gpt-6.2-astra"
+  GEMINI_MODEL_ID: "gemini-carbon"
+
+tags:
+  project: lenskart-vision-hack-xpressions
+  agent: financial-close-harness

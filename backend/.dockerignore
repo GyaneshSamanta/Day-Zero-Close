@@ -1,0 +1,13 @@
+**
+!requirements.txt
+!__init__.py
+!app/
+!app/**/*.py
+!app/*.py
+app/main.py
+app/db/
+app/extraction/
+app/guard/
+app/saved_evals.py
+**/__pycache__/
+**/.env*
